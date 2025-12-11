@@ -1,0 +1,226 @@
+
+/* styles.css - InsightFlow AI
+   Features:
+   - Google font import
+   - Animations: fade, slide, floating, hover zoom
+   - Gradients, glassmorphism
+   - Loader overlay
+   - Utility custom classes
+   - Responsive layout tweaks
+*/
+
+/* ---------- Fonts ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+:root{
+  --bg:#ffffff;
+  --muted:#6b7280;
+  --accent1: #6366f1; /* indigo-500 */
+  --accent2: #7c3aed; /* purple-600 */
+  --glass: rgba(255,255,255,0.6);
+  --glass-2: rgba(255,255,255,0.4);
+  --card-border: rgba(15,23,42,0.06);
+  --shadow-lg: 0 10px 30px rgba(15,23,42,0.08);
+}
+
+/* ---------- Base ---------- */
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  font-family: 'Inter', system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial;
+  background:var(--bg);
+  color:#0f172a;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.5;
+}
+
+/* Wrapper */
+.site-wrapper{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background:linear-gradient(180deg, rgba(249,250,251,1) 0%, rgba(255,255,255,1) 100%);
+}
+
+/* ---------- Loader ---------- */
+.loader-overlay{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(180deg, rgba(255,255,255,0.8), rgba(250,250,250,0.6));
+  backdrop-filter: blur(6px);
+  transition:opacity 0.4s ease;
+}
+
+/* Simple pulsing loader */
+.loader{
+  width:64px;
+  height:64px;
+  border-radius:50%;
+  background:linear-gradient(135deg, var(--accent1), var(--accent2));
+  box-shadow:0 6px 24px rgba(124,58,237,0.28), 0 2px 8px rgba(99,102,241,0.18);
+  animation:loaderPulse 1.8s infinite ease-in-out;
+}
+@keyframes loaderPulse{
+  0%{transform:scale(0.9); opacity:0.9}
+  50%{transform:scale(1.06); opacity:1}
+  100%{transform:scale(0.9); opacity:0.9}
+}
+
+/* To hide loader after JS removal */
+.loader-overlay.hidden{opacity:0; pointer-events:none; visibility:hidden}
+
+/* ---------- NAVBAR / HEADER ---------- */
+.navbar{
+  width:100%;
+  z-index:80;
+}
+.glassy-nav{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.45));
+  backdrop-filter: blur(8px) saturate(120%);
+  border-bottom:1px solid var(--card-border);
+  position:sticky;
+  top:0;
+  left:0;
+}
+.navbar .brand{
+  max-width:1200px;
+  width:100%;
+  padding:14px 20px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.logo-gradient{
+  width:56px;
+  height:56px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:12px;
+  font-weight:700;
+  color:white;
+  box-shadow: 0 6px 20px rgba(99,102,241,0.12);
+  background: linear-gradient(135deg, var(--accent1), var(--accent2));
+  letter-spacing:0.6px;
+  font-size:18px;
+}
+.brand-title{font-size:18px; margin:0; font-weight:700}
+.brand-sub{margin:0; font-size:12px; color:var(--muted)}
+
+/* ---------- HERO ---------- */
+.content{flex:1; width:100%; max-width:1200px; margin:0 auto; padding:40px 20px;}
+.hero-section{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:28px;
+  align-items:center;
+  padding:40px 0;
+}
+@media(min-width:900px){
+  .hero-section{grid-template-columns: 1fr 1fr; gap:48px; padding:80px 0}
+}
+.hero-title{
+  font-size:28px;
+  margin:0;
+  line-height:1.02;
+  letter-spacing:-0.4px;
+  font-weight:800;
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@media(min-width:900px){.hero-title{font-size:40px}}
+.hero-desc{color:var(--muted); margin-top:16px; font-size:16px; max-width:60ch}
+.btn-primary{
+  margin-top:18px;
+  padding:12px 22px;
+  border-radius:12px;
+  background: linear-gradient(90deg,var(--accent1),var(--accent2));
+  color:white;
+  border:none;
+  cursor:pointer;
+  box-shadow: 0 12px 30px rgba(99,102,241,0.12);
+  font-weight:600;
+  transition: transform .28s cubic-bezier(.2,.9,.3,1), box-shadow .28s ease;
+}
+.btn-primary:hover{transform: translateY(-4px) scale(1.02); box-shadow: 0 20px 40px rgba(124,58,237,0.14)}
+
+/* HERO visual / glass card */
+.hero-visual{display:flex; gap:18px; flex-direction:column; align-items:stretch;}
+.glass-card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.55));
+  border-radius:18px;
+  padding:20px;
+  border:1px solid rgba(255,255,255,0.5);
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(8px) saturate(120%);
+  transition: transform .38s cubic-bezier(.2,.9,.3,1), box-shadow .28s ease;
+}
+.glass-card h3{margin:0; font-size:16px}
+.glass-card p{margin:6px 0 0; color:var(--muted)}
+
+/* Floating animation */
+.floating{position:relative}
+.floating .glass-card{transform:translateY(0); animation:float 6s ease-in-out infinite;}
+.floating .glass-card.delay-2{animation-delay:0.6s}
+@keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+
+/* ---------- FEATURES GRID ---------- */
+.features-grid{margin-top:34px; display:grid; grid-template-columns:1fr; gap:18px;}
+@media(min-width:900px){.features-grid{grid-template-columns:repeat(4,1fr); gap:22px}}
+.feature-card{
+  background:linear-gradient(180deg, #ffffff, #fbfbff);
+  border-radius:14px;
+  padding:22px;
+  border:1px solid var(--card-border);
+  box-shadow: 0 8px 20px rgba(15,23,42,0.04);
+  transition: transform .28s cubic-bezier(.2,.9,.3,1), box-shadow .28s ease;
+}
+.feature-card h3{margin:0; font-size:16px; font-weight:700}
+.feature-card p{margin:8px 0 0; color:var(--muted)}
+
+/* Hover zoom */
+.hover-zoom:hover{transform:translateY(-8px) scale(1.02); box-shadow:0 22px 40px rgba(15,23,42,0.08)}
+
+/* ---------- VISION ---------- */
+.vision-section{margin-top:44px; text-align:center}
+.vision-title{font-size:24px; margin:0}
+.vision-desc{color:var(--muted); margin-top:12px; max-width:70ch; margin-left:auto; margin-right:auto}
+
+/* ---------- FOOTER ---------- */
+.footer{padding:36px 20px; color:var(--muted)}
+
+/* ---------- Animations (fade, slide) ---------- */
+.fade-in{opacity:0; transform:translateY(10px); animation:fadeIn 0.9s forwards ease;}
+.fade-up{opacity:0; transform:translateY(18px); animation:fadeUp 0.9s forwards ease;}
+@keyframes fadeIn{to{opacity:1; transform:none}}
+@keyframes fadeUp{to{opacity:1; transform:none}}
+
+/* small delay helper */
+.delay-200{animation-delay:0.2s}
+
+/* ---------- Utility / helpers ---------- */
+.text-muted{color:var(--muted)}
+.rounded-xl{border-radius:12px}
+
+/* ---------- Custom responsive tweaks ---------- */
+@media(max-width:640px){
+  .brand-title{font-size:16px}
+  .hero-title{font-size:22px}
+  .hero-desc{font-size:15px}
+  .btn-primary{padding:10px 16px}
+}
+
+/* ---------- Accessibility focus states ---------- */
+button:focus, a:focus{outline:3px solid rgba(99,102,241,0.16); outline-offset:3px; border-radius:8px}
+
+/* ---------- End of file ---------- */
